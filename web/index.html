@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Video Studio</title>
+  <!--
+  Developed by Mohammad Rameez Imdad (Rameez Scripts)
+  WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+  YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+  -->
+  <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiGXxCe0WNNedmFqSWeF761f7Kshhc-NP5ChRQKz9fr97cO8VaarvD0KlCwqHojJVBWv-RAxfOqMI5rD4H78KnARyOc6QgwL1nRRFWf5xNQ1d9F9HfAoLPPGlTyP0GwNl4n-INMEsWLQ4Y7zJtz5bOdAnc2ePH9-uCRgshlo6BsS6gJEz6fhrxL-5U5O3sX/s160/channels4_profile.jpg">
+  <!-- look before paint (no flash): this device's last look when signed in, else the Navy default -->
+  <script>
+    window.__APP_LOOK__ = { id: 'Navy', style: 'soft', shape: 'rounded', sidebar: 'theme' };
+    window.__APP_CFG__ = '{"signup":0}';
+    window.__APP_LOGIN__ = null;
+    (function () {
+      var root = document.documentElement, site = window.__APP_LOOK__, mine = null, s = null;
+      try { s = JSON.parse(localStorage.getItem('userSession') || 'null'); } catch (e) {}
+      if (s && s.token && Date.now() - s.loginTime < 43200000) { try { mine = JSON.parse(localStorage.getItem('app_look') || 'null'); } catch (e) {} }
+      var vars = (mine && mine.vars) || { '--navy-primary': '#001f3f', '--navy-dark': '#001529', '--navy-light': '#003366', '--navy-hover': '#002a52', '--navy-accent': '#0074D9', '--on-accent': '#FFFFFF' };
+      Object.keys(vars).forEach(function (k) { if (k.indexOf('--') === 0) root.style.setProperty(k, vars[k]); });
+      root.setAttribute('data-ui', (mine && mine.style) || site.style);
+      root.setAttribute('data-shape', (mine && mine.shape) || site.shape);
+      root.setAttribute('data-sb', (mine && mine.sidebar) || site.sidebar);
+      [['glass', 'data-glass', 'frosted'], ['sbdesign', 'data-sbd', 'standard'], ['tables', 'data-tbl', 'card'], ['tbstyle', 'data-tbs', 'standard'], ['kpi', 'data-kpi', 'standard']]
+        .forEach(function (f) { root.setAttribute(f[1], (mine && mine[f[0]]) || f[2]); });
+      try { if (localStorage.getItem('appThemeMode') === 'dark') root.classList.add('dark-mode'); } catch (e) {}
+    })();
+  </script>
+  <!-- CDN Dependencies (pinned; Babel + jsPDF + Chart.js load on demand) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <style>
+/*@@CSS@@*/
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- ONE JSX source block: compiled once by the loader below, then served from the compiled cache -->
+  <script type="text/x-jsx" id="app-src">
+//@@JSX@@
+  </script>
+  <script>
+    // one memoised script loader — Babel on a cache miss, jsPDF / Chart.js / translate on first use
+    var _js = {};
+    function loadJs(src) {
+      return _js[src] || (_js[src] = new Promise(function (ok, bad) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = ok;
+        s.onerror = function () { delete _js[src]; bad(new Error('Could not load ' + src)); };
+        document.head.appendChild(s);
+      }));
+    }
+
+    // compiled-JSX cache: Babel is downloaded and run only when the source changes (hash key), never on a normal load
+    (function () {
+      var BABEL = 'https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js';
+      var src = document.getElementById('app-src').textContent, h = 2166136261;
+      for (var i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }   // fnv-1a
+      var key = 'jsx_' + (h >>> 0).toString(36) + '_' + src.length, code = null;
+      var run = function (c) { var s = document.createElement('script'); s.textContent = c; document.body.appendChild(s); };
+      try { code = localStorage.getItem(key); } catch (e) {}
+      if (code) return run(code);
+      loadJs(BABEL).then(function () {
+        code = Babel.transform(src, { presets: ['react'], sourceType: 'script' }).code;
+        try {                                                     // keep only the current build
+          Object.keys(localStorage).forEach(function (k) { if (k.indexOf('jsx_') === 0) localStorage.removeItem(k); });
+          localStorage.setItem(key, code);
+        } catch (e) {}
+        run(code);
+      }).catch(function (e) {
+        var d = document.createElement('div');
+        d.className = 'boot-err'; d.textContent = 'App failed to start: ' + (e && e.message || e);
+        document.getElementById('root').appendChild(d);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+# Developed by Mohammad Rameez Imdad (Rameez Scripts)
+# WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+# YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+#
+# Studio settings. Model ids: "auto" picks the first name in [models.prefer] that the key can use.
+
+[channel]
+name = "Lost Chronicles"           # working name: put the real channel name here (shown in the intro)
+niche = "Biblical mysteries and ancient history: hidden questions in scripture, forgotten figures, empires and lost civilizations, told as dark cinematic documentaries"
+audience = "Curious adults worldwide who enjoy history, faith and mystery documentaries"
+language = "English"
+speech_language = "en-US"          # BCP-47 for the voice
+intro_line = "Some stories were buried for a reason. Subscribe, and step into the past with us."
+intro_seconds = 12                 # branded intro after the hook (python studio.py intro makes it once)
+cta = "Tell me what you believe in the comments, and subscribe for more stories history tried to forget."
+
+[video]
+minutes = 10
+wpm = 150                          # narration speed used for planning
+scene_seconds = 6                  # one clip per ~6 s of narration (reference channel ~5-6 s)
+width = 1920
+height = 1080
+fps = 24
+crossfade = 0.6
+chapter_cards = false              # reference channel has none
+vignette = true                    # ffmpeg vignette + film grain
+grain = 7                          # film grain strength, 0 = off
+captions = "reveal"                # reveal = word-by-word burned in (reference look) | none
+letterbox = false
+crf = 19
+preset = "medium"
+
+[omni]                             # Gemini Omni Flash video clips
+enabled = true
+mode = "full"                      # full = every scene moves (reference look) | hybrid = only `clips` key moments
+clips = 15                         # hybrid only
+resolution = "720p"                # reference channel is 720p; 1080p = +50% cost
+max_seconds = 15                   # Omni limit per clip
+keep_clip_audio = false            # true = clip ambience mixed under the voice
+
+[images]
+size = "1K"                        # start frames for the clips (1376x768 covers 720p)
+thinking = "minimal"
+workers = 4
+
+[voice]
+voice = "auto"                     # or one of the 30 names (python studio.py voices)
+style = "auto"
+max_block_chars = 1500             # longer blocks = steadier voice
+
+[music]
+mode = "lyria"                     # lyria | library (assets/music) | none
+bed_db = -17                       # music level under the voice
+cues = 3
+
+[budget]
+max_usd = 60                       # stop before spending more than this on one video
+
+[youtube]                          # python studio.py yt-auth (once), then uploads run by themselves
+auto_upload = true                 # upload step at the end of every run
+privacy = "schedule"               # schedule = private until the next free slot | public | unlisted | private
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+times = ["12:00"]                  # publish time(s) in the timezone below (reference channel: 12:00 UTC daily)
+timezone = "UTC"
+min_lead_hours = 6                 # time to watch it in Studio before it goes public
+language = "en"
+caption_name = "English"
+playlist_id = ""                   # optional: every upload also lands in this playlist
+account = "default"                # token name in ~/.config/yt-studio
+
+[autopilot]                        # python studio.py autopilot  (cron / timer friendly)
+agent = "claude"                   # claude | codex | none  (claude/codex run the showrunner checks through MCP)
+fill_from_ideas = true             # empty queue -> the Producer pitches the next topic
+minutes = 10
+
+[limits]
+rpm_text = 30
+rpm_image = 10
+rpm_tts = 10
+rpm_video = 4
+rpm_music = 4
+retries = 6
+video_workers = 3
+tts_workers = 3
+
+[thinking]                         # minimal | low | medium | high
+default = "low"
+researcher = "medium"
+screenwriter = "medium"
+script_editor = "medium"
+
+[models]
+text = "auto"
+writer = "auto"
+tts = "auto"
+image = "auto"
+video = "auto"
+music = "auto"
+
+[models.prefer]
+text = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+writer = ["gemini-3.8-flash", "gemini-3.6-flash"]
+tts = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]
+image = ["gemini-nano-banana-2.1", "gemini-3.1-flash-image", "gemini-3-pro-image"]
+video = ["gemini-omni-1.2-flash", "gemini-omni-1.1-flash"]
+music = ["lyria-3.5", "lyria-3-pro-preview", "lyria-3-clip-preview"]
+
+# USD, Gemini API standard paid tier, read 2026-11-27. Text/TTS prices double on 2027-01-01: update then.
+[prices.text]                      # per 1M tokens: [input, output]
+"gemini-3.8-flash" = [0.75, 3.75]
+"gemini-3.6-flash" = [0.75, 3.75]
+"gemini-3.5-flash-lite" = [0.30, 2.50]
+[prices.tts]                       # per 1M tokens: [text input, audio output]
+"gemini-3.8-flash-tts" = [0.50, 9.00]
+"gemini-3.8-flash-lite-tts" = [0.50, 6.00]
+"gemini-3.1-flash-tts-preview" = [0.50, 20.00]
+[prices.image]                     # per image by size
+"gemini-nano-banana-2.1" = { "1K" = 0.0336, "2K" = 0.0504, "4K" = 0.113 }
+"gemini-3.1-flash-image" = { "1K" = 0.067, "2K" = 0.101, "4K" = 0.151 }
+"gemini-3-pro-image" = { "1K" = 0.134, "2K" = 0.134, "4K" = 0.24 }
+[prices.video]                     # per second by resolution
+"gemini-omni-1.2-flash" = { "360p" = 0.023, "720p" = 0.07, "1080p" = 0.104, "4k" = 0.209 }
+"gemini-omni-1.1-flash" = { "360p" = 0.035, "720p" = 0.10, "1080p" = 0.15, "4k" = 0.30 }
+[prices.music]                     # per track
+"lyria-3.5" = 0.08
+"lyria-3-pro-preview" = 0.08
+"lyria-3-clip-preview" = 0.04

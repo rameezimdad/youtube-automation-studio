@@ -1,0 +1,22 @@
+# Developed by Mohammad Rameez Imdad (Rameez Scripts)
+# WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+# YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+[Unit]
+Description=Video Studio web panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ytstudio
+Group=ytstudio
+WorkingDirectory=/home/ytstudio/yt-studio
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ytstudio/yt-studio/.venv/bin/uvicorn web.server:app --host 127.0.0.1 --port 8090 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-server-header
+Restart=always
+RestartSec=3
+KillMode=process
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

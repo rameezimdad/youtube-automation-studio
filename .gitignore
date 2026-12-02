@@ -1,0 +1,17 @@
+# Developed by Mohammad Rameez Imdad (Rameez Scripts)
+# WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+# YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+.venv/
+.env
+projects/*
+!projects/.keep
+assets/music/*
+!assets/music/.keep
+__pycache__/
+*.pyc
+web/data/
+deploy/*.local
+
+# dev notes, local only
+MEMORY.md
+DEPLOY.md

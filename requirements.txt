@@ -1,0 +1,13 @@
+# Developed by Mohammad Rameez Imdad (Rameez Scripts)
+# WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+# YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+google-genai>=3.6
+pillow>=11
+numpy>=2
+python-dotenv>=1.0
+google-api-python-client>=2.150
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+mcp>=2.3
+starlette>=0.40
+uvicorn>=0.30
